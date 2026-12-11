@@ -151,7 +151,7 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="panel h-full overflow-hidden">
+    <article className="panel project-card h-full overflow-hidden">
       <div className="h-44 overflow-hidden">
         <img
           src={project.image}
@@ -170,7 +170,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
+              className="tech-chip"
             >
               {tag}
             </span>
@@ -182,9 +182,12 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={project.demoUrl}
               target="_blank"
               rel="noreferrer"
-              className="nav-link card-action-link"
+              className="terminal-link card-action-link"
             >
-              Live Demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+              <span>Live Demo</span><span className="terminal-cursor" aria-hidden="true" />
             </a>
           ) : null}
           {project.githubUrl ? (
@@ -192,9 +195,12 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="nav-link card-action-link"
+              className="terminal-link card-action-link"
             >
-              GitHub
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+              <span>GitHub</span><span className="terminal-cursor" aria-hidden="true" />
             </a>
           ) : null}
         </div>
@@ -206,8 +212,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 function ProjectsPage() {
   return (
     <main className="page-wrap px-4 py-12">
-      <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
-        <p className="island-kicker mb-2">Recent Software Projects</p>
+      <section className="panel p-6 sm:p-8">
+        <p className="kicker mb-2">Recent Software Projects</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Featured software and delivery projects.
         </h1>

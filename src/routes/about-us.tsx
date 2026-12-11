@@ -40,8 +40,8 @@ export const Route = createFileRoute("/about-us")({
 function AboutUsPage() {
   return (
     <main className="page-wrap px-4 py-12">
-      <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
-        <p className="island-kicker mb-2">About Us</p>
+      <section className="panel p-6 sm:p-8">
+        <p className="kicker mb-2">About Us</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Passionate software engineer and musician.
         </h1>
@@ -88,14 +88,14 @@ function AboutUsPage() {
         ))}
       </section>
 
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Links</p>
+      <section className="panel mt-8 p-6">
+        <p className="kicker mb-2">Links</p>
         <div className="flex flex-wrap gap-3">
           <a
             href="https://hamtana.github.io/HPhillips-CV/"
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
+            className="button-secondary inner-page-button"
           >
             Download CV
           </a>
@@ -103,8 +103,8 @@ function AboutUsPage() {
       </section>
 
       {/* Certificates and Certifications */}
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Certificates and Certifications</p>
+      <section className="panel mt-8 p-6">
+        <p className="kicker mb-2">Certificates and Certifications</p>
         <div className="stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             [

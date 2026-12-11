@@ -54,6 +54,14 @@ function ContactUsPage() {
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<SubmitState>("idle");
   const [feedback, setFeedback] = useState("");
+  const [touched, setTouched] = useState({ name: false, email: false, message: false });
+  const [emailValid, setEmailValid] = useState(false);
+
+  const fieldState = {
+    name: touched.name ? (name.trim().length > 1 ? "valid" : "invalid") : undefined,
+    email: touched.email ? (email.trim().length > 3 && emailValid ? "valid" : "invalid") : undefined,
+    message: touched.message ? (message.trim().length > 8 ? "valid" : "invalid") : undefined,
+  };
 
   const canSubmit = useMemo(() => {
     return (
@@ -94,6 +102,8 @@ function ContactUsPage() {
       setName("");
       setEmail("");
       setMessage("");
+      setTouched({ name: false, email: false, message: false });
+      setEmailValid(false);
     } catch (error) {
       setStatus("error");
       const errorMessage =
@@ -107,8 +117,8 @@ function ContactUsPage() {
 
   return (
     <main className="page-wrap px-4 py-12">
-      <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
-        <p className="island-kicker mb-2">Contact Us</p>
+      <section className="panel p-6 sm:p-8">
+        <p className="kicker mb-2">Contact Us</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Let&apos;s talk about your next project.
         </h1>
@@ -122,6 +132,7 @@ function ContactUsPage() {
       <section className="mt-8 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
         <form
           onSubmit={onSubmit}
+          aria-busy={status === "submitting"}
           className="panel p-5 sm:p-6"
         >
           <div className="grid gap-4">
@@ -131,7 +142,10 @@ function ContactUsPage() {
                 required
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface-strong)] px-3 py-2 text-sm text-[var(--ink)] outline-none ring-0 focus:border-[var(--amber)]"
+                onBlur={() => setTouched((prev) => ({ ...prev, name: true }))}
+                data-state={fieldState.name}
+                aria-invalid={fieldState.name === "invalid" || undefined}
+                className="contact-field"
                 placeholder="Your name"
               />
             </label>
@@ -142,8 +156,17 @@ function ContactUsPage() {
                 required
                 type="email"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface-strong)] px-3 py-2 text-sm text-[var(--ink)] outline-none ring-0 focus:border-[var(--amber)]"
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setEmailValid(event.currentTarget.validity.valid);
+                }}
+                onBlur={(event) => {
+                  setTouched((prev) => ({ ...prev, email: true }));
+                  setEmailValid(event.currentTarget.validity.valid);
+                }}
+                data-state={fieldState.email}
+                aria-invalid={fieldState.email === "invalid" || undefined}
+                className="contact-field"
                 placeholder="you@domain.com"
               />
             </label>
@@ -154,8 +177,11 @@ function ContactUsPage() {
                 required
                 value={message}
                 onChange={(event) => setMessage(event.target.value)}
+                onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
                 rows={6}
-                className="rounded-xl border border-[var(--line)] bg-[var(--surface-strong)] px-3 py-2 text-sm text-[var(--ink)] outline-none ring-0 focus:border-[var(--amber)]"
+                data-state={fieldState.message}
+                aria-invalid={fieldState.message === "invalid" || undefined}
+                className="contact-field"
                 placeholder="Tell me about your project, timeline, and goals."
               />
             </label>
@@ -163,7 +189,8 @@ function ContactUsPage() {
             <button
               type="submit"
               disabled={!canSubmit || status === "submitting"}
-              className="mt-2 w-fit rounded-full border border-[rgba(50,143,151,0.35)] bg-[rgba(79,184,178,0.16)] px-5 py-2.5 text-sm font-semibold text-[var(--amber)] transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)] disabled:cursor-not-allowed disabled:opacity-60"
+              data-state={status}
+              className="button-primary contact-submit mt-2 w-fit"
             >
               {status === "submitting" ? "Sending..." : "Send Message"}
             </button>
@@ -186,21 +213,17 @@ function ContactUsPage() {
               href="https://www.linkedin.com/in/hamish-phillips-330299306/"
               target="_blank"
               rel="noreferrer"
-              className="ml-2 nav-link"
+              className="ml-2 nav-link card-action-link"
             >
               hamish-phillips
             </a>
           </p>
           <p
             role="status"
-            className={`m-0 rounded-xl border px-3 py-2 text-sm ${
-              status === "success"
-                ? "border-[rgba(47,106,74,0.3)] bg-[rgba(47,106,74,0.12)] text-[var(--signal)]"
-                : status === "error"
-                  ? "border-[rgba(255,196,196,0.34)] bg-[rgba(111,28,28,0.9)] text-[#fff5f5]"
-                  : "border-[var(--line)] bg-[var(--surface-strong)] text-[var(--ink-soft)]"
-            }`}
+            data-state={status}
+            className="contact-feedback m-0 text-sm"
           >
+            {status === "success" && <span className="led contact-success-led" aria-hidden="true" />}
             {feedback || "Fill in the form and submit to send a message."}
           </p>
         </aside>

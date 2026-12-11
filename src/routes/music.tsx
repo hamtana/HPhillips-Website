@@ -63,8 +63,8 @@ export const Route = createFileRoute("/music")({
 function MusicPage() {
   return (
     <main className="page-wrap px-4 py-12">
-      <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
-        <p className="island-kicker mb-2">Music</p>
+      <section className="panel p-6 sm:p-8">
+        <p className="kicker mb-2">Music</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Live sound, audio production, and performance.
         </h1>
@@ -114,6 +114,9 @@ function MusicPage() {
                 <p className="mb-4 text-sm text-[var(--ink-soft)]">
                   {project.description}
                 </p>
+                <svg className="track-waveform mb-4" viewBox="0 0 160 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 12h9l3-3 3 6 4-10 4 14 4-9 4 4 4-2h10l3-2 3 4 4-8 4 12 4-15 4 18 4-11 4 4 4-2h10l3-3 3 6 4-10 4 14 4-9 4 4 4-2h10l3-2 3 4 4-8 4 12 4-15 4 18 4-11 4 4 4-2h10" pathLength="100" />
+                </svg>
                 <audio controls className="w-full">
                   <source src={project.audioSrc} type="audio/mpeg" />
                   Your browser does not support the audio element.

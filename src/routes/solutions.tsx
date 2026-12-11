@@ -154,8 +154,8 @@ export const Route = createFileRoute("/solutions")({
 function SolutionsPage() {
   return (
     <main className="page-wrap px-4 py-12">
-      <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
-        <p className="island-kicker mb-2">Solutions</p>
+      <section className="panel p-6 sm:p-8">
+        <p className="kicker mb-2">Solutions</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Software services for real-world business and product needs.
         </h1>
@@ -170,13 +170,13 @@ function SolutionsPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/contact-us"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--amber)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
+            className="button-primary inner-page-button"
           >
             Discuss Your Project
           </Link>
           <Link
             to="/contact-us"
-            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
+            className="button-secondary inner-page-button"
           >
             Request a Callback
           </Link>
@@ -240,7 +240,7 @@ function SolutionsPage() {
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
+                      className="tech-chip"
                     >
                       {tag}
                     </span>
@@ -254,7 +254,7 @@ function SolutionsPage() {
 
       <section className="mt-8 grid gap-4 lg:grid-cols-2">
         <article className="panel p-6">
-          <p className="island-kicker mb-2">Ideal Clients</p>
+          <p className="kicker mb-2">Ideal Clients</p>
           <h2 className="mb-3 text-2xl font-semibold text-[var(--ink)]">
             Who this service is best for
           </h2>
@@ -266,7 +266,7 @@ function SolutionsPage() {
         </article>
 
         <article className="panel p-6">
-          <p className="island-kicker mb-2">Project Fit</p>
+          <p className="kicker mb-2">Project Fit</p>
           <h2 className="mb-3 text-2xl font-semibold text-[var(--ink)]">
             Common engagements I can help with
           </h2>
@@ -278,7 +278,7 @@ function SolutionsPage() {
           <div className="mt-4">
             <Link
               to="/contact-us"
-              className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
+              className="button-secondary inner-page-button"
             >
               Check Project Fit
             </Link>
@@ -286,8 +286,8 @@ function SolutionsPage() {
         </article>
       </section>
 
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">Engagement Options</p>
+      <section className="panel mt-8 p-6">
+        <p className="kicker mb-2">Engagement Options</p>
         <h2 className="mb-3 text-2xl font-semibold text-[var(--ink)]">
           Flexible support for different project types.
         </h2>
@@ -303,7 +303,7 @@ function SolutionsPage() {
         <div className="mt-4">
           <Link
             to="/contact-us"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--amber)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
+            className="button-primary inner-page-button"
           >
             Contact Us
           </Link>
