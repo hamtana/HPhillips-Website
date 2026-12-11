@@ -12,6 +12,18 @@ type ProjectItem = {
 
 const softwareProjects: ProjectItem[] = [
   {
+    title: "Sportsfield",
+    description:
+      "A web platform with a focus on getting viewers outside and watching live sport. The website contains an interactive map for users to find local sports fields and view upcoming games, with a backend management dashboard for the client. We have partnered with six associations in the Wellington region, including Capital Football, Wellington Cricket, Wellington Hockey, Wellington Netball and the Wellington Pheonix",
+    image: "/projects/Sportsfield-Image.png",
+    tags: [
+      "Tanstack Start",
+      "Tanstack Router",
+      "OpenStreetMap",
+      "Supabase PostgresSQL",
+    ],
+  },
+  {
     title: "Nichol's Website 2.0",
     description:
       "Developing a new website solution for Nichol's Garden, Pet and Landscape Centre. To be released late 2026.",
