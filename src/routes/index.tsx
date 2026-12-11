@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -125,7 +126,7 @@ function App() {
         </div>
       </section>
 
-      <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <section className="stagger mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {[
           [
             "About Us",
@@ -153,37 +154,70 @@ function App() {
             "/contact-us",
           ],
         ].map(([title, desc, to], index) => (
-          <Link
-            key={title}
-            to={
-              to as
-                | "/about-us"
-                | "/solutions"
-                | "/projects"
-                | "/music"
-                | "/contact-us"
-            }
-            className="island-shell feature-card tilt-card rise-in rounded-2xl p-5 no-underline"
-            style={{ animationDelay: `${index * 90 + 80}ms` }}
-          >
-            <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
-              {title}
-            </h2>
-            <p className="m-0 text-sm text-[var(--ink-soft)]">{desc}</p>
-          </Link>
+          <Reveal key={title}>
+            <Link
+              to={
+                to as
+                  | "/about-us"
+                  | "/solutions"
+                  | "/projects"
+                  | "/music"
+                  | "/contact-us"
+              }
+              className="panel navigation-card p-5 no-underline"
+            >
+              <span className="navigation-card-top" aria-hidden="true">
+                <span className="kicker">{String(index + 1).padStart(2, "0")}</span>
+                <span className="card-equaliser">
+                  <span /><span /><span /><span /><span />
+                </span>
+              </span>
+              <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
+                {title}
+              </h2>
+              <p className="m-0 text-sm text-[var(--ink-soft)]">{desc}</p>
+              <svg className="navigation-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 12h16m-6-6 6 6-6 6" />
+              </svg>
+            </Link>
+          </Reveal>
         ))}
       </section>
 
-      <section className="island-shell mt-8 rounded-2xl p-6">
-        <p className="island-kicker mb-2">What I Do</p>
-        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
+      <Reveal className="section-divider" aria-hidden="true">
+        <svg viewBox="0 0 100 8" preserveAspectRatio="none">
+          <path className="section-divider-line" d="M0 4h35l3-3 3 6 3-6 3 6 3-3h50" pathLength="100" />
+        </svg>
+      </Reveal>
+
+      <section className="panel p-6">
+        <p className="kicker mb-4">What I Do</p>
+        <ul className="stagger what-i-do-list m-0 list-none p-0 text-sm text-[var(--ink-soft)]">
           <li>
-            Build clean and reliable software with modern deployment workflows.
+            <Reveal className="what-i-do-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16" />
+              </svg>
+              <span>Build clean and reliable software with modern deployment workflows.</span>
+            </Reveal>
           </li>
           <li>
-            Produce and deliver high-quality live and studio audio experiences.
+            <Reveal className="what-i-do-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12h3l2-5 3 10 3-14 3 18 2-9h4" />
+              </svg>
+              <span>Produce and deliver high-quality live and studio audio experiences.</span>
+            </Reveal>
           </li>
-          <li>Collaborate effectively across technical and creative teams.</li>
+          <li>
+            <Reveal className="what-i-do-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="5" cy="5" r="2" /><circle cx="19" cy="6" r="2" /><circle cx="12" cy="19" r="2" />
+                <path d="m7 5 10 1M6 7l5 10m7-9-5 9" />
+              </svg>
+              <span>Collaborate effectively across technical and creative teams.</span>
+            </Reveal>
+          </li>
         </ul>
       </section>
     </main>

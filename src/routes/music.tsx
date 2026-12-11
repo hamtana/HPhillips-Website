@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Reveal } from "../components/Reveal";
 
 const musicProjects = [
   {
@@ -73,7 +74,7 @@ function MusicPage() {
         </p>
       </section>
 
-      <section className="mt-8 grid gap-4 md:grid-cols-3">
+      <section className="stagger mt-8 grid gap-4 md:grid-cols-3">
         {[
           [
             "Live Sound",
@@ -87,17 +88,15 @@ function MusicPage() {
             "Performance",
             "Performer and collaborator experience that helps bridge technical quality with musical expression.",
           ],
-        ].map(([title, body], idx) => (
-          <article
-            key={title}
-            className="island-shell tilt-card rise-in rounded-2xl p-5"
-            style={{ animationDelay: `${idx * 100 + 100}ms` }}
-          >
-            <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">
-              {title}
-            </h2>
-            <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
-          </article>
+        ].map(([title, body]) => (
+          <Reveal key={title}>
+            <article className="panel h-full p-5">
+              <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">
+                {title}
+              </h2>
+              <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
+            </article>
+          </Reveal>
         ))}
       </section>
 
@@ -105,33 +104,32 @@ function MusicPage() {
         <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Featured Music Projects
         </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {musicProjects.map((project) => (
-            <article
-              key={project.title}
-              className="island-shell tilt-card rounded-2xl p-5"
-            >
-              <h3 className="mb-2 text-xl font-semibold text-[var(--ink)]">
-                {project.title}
-              </h3>
-              <p className="mb-4 text-sm text-[var(--ink-soft)]">
-                {project.description}
-              </p>
-              <audio controls className="w-full">
-                <source src={project.audioSrc} type="audio/mpeg" />
-                Your browser does not support the audio element.
-              </audio>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
+            <Reveal key={project.title}>
+              <article className="panel h-full p-5">
+                <h3 className="mb-2 text-xl font-semibold text-[var(--ink)]">
+                  {project.title}
+                </h3>
+                <p className="mb-4 text-sm text-[var(--ink-soft)]">
+                  {project.description}
+                </p>
+                <audio controls className="w-full">
+                  <source src={project.audioSrc} type="audio/mpeg" />
+                  Your browser does not support the audio element.
+                </audio>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>

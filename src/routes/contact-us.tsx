@@ -122,7 +122,7 @@ function ContactUsPage() {
       <section className="mt-8 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
         <form
           onSubmit={onSubmit}
-          className="island-shell tilt-card rounded-2xl p-5 sm:p-6"
+          className="panel p-5 sm:p-6"
         >
           <div className="grid gap-4">
             <label className="grid gap-1 text-sm font-semibold text-[var(--ink)]">
@@ -170,7 +170,7 @@ function ContactUsPage() {
           </div>
         </form>
 
-        <aside className="island-shell tilt-card rounded-2xl p-5 sm:p-6">
+        <aside className="panel p-5 sm:p-6">
           <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">
             Contact Notes
           </h2>

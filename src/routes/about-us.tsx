@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Reveal } from "../components/Reveal";
 
 export const Route = createFileRoute("/about-us")({
   head: () => ({
@@ -61,7 +62,7 @@ function AboutUsPage() {
         </p>
       </section>
 
-      <section className="mt-8 grid gap-4 md:grid-cols-3">
+      <section className="stagger mt-8 grid gap-4 md:grid-cols-3">
         {[
           [
             "Time Management",
@@ -75,17 +76,15 @@ function AboutUsPage() {
             "Communicator and Collaborator",
             "I communicate clearly and work effectively with diverse teams to deliver outcomes that users value.",
           ],
-        ].map(([title, body], idx) => (
-          <article
-            key={title}
-            className="island-shell tilt-card rise-in rounded-2xl p-5"
-            style={{ animationDelay: `${idx * 100 + 90}ms` }}
-          >
-            <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
-              {title}
-            </h2>
-            <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
-          </article>
+        ].map(([title, body]) => (
+          <Reveal key={title}>
+            <article className="panel h-full p-5">
+              <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
+                {title}
+              </h2>
+              <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
+            </article>
+          </Reveal>
         ))}
       </section>
 
@@ -106,7 +105,7 @@ function AboutUsPage() {
       {/* Certificates and Certifications */}
       <section className="island-shell mt-8 rounded-2xl p-6">
         <p className="island-kicker mb-2">Certificates and Certifications</p>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             [
               "Boot.dev Linux and Bash Fundamentals",
@@ -116,24 +115,22 @@ function AboutUsPage() {
               "Boot.dev Introduction to Python Course",
               "/certificates/bootdev-introduction-to-python.jpeg",
             ],
-          ].map(([title, url], idx) => (
-            <article
-              key={title}
-              className="island-shell tilt-card rise-in rounded-2xl p-5"
-              style={{ animationDelay: `${idx * 100 + 90}ms` }}
-            >
-              <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
-                {title}
-              </h2>
-              <a
-                href={url}
-                target="_blank"
-                rel="noreferrer"
-                className="text-sm text-[var(--ink-soft)] underline"
-              >
-                View Certificate
-              </a>
-            </article>
+          ].map(([title, url]) => (
+            <Reveal key={title}>
+              <article className="panel h-full p-5">
+                <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
+                  {title}
+                </h2>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="card-action-link text-sm text-[var(--ink-soft)] underline"
+                >
+                  View Certificate
+                </a>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>

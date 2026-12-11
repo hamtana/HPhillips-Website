@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Reveal } from "../components/Reveal";
 
 type ProjectItem = {
   title: string;
@@ -150,7 +151,7 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="island-shell tilt-card rounded-2xl overflow-hidden">
+    <article className="panel h-full overflow-hidden">
       <div className="h-44 overflow-hidden">
         <img
           src={project.image}
@@ -181,7 +182,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={project.demoUrl}
               target="_blank"
               rel="noreferrer"
-              className="nav-link"
+              className="nav-link card-action-link"
             >
               Live Demo
             </a>
@@ -191,7 +192,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="nav-link"
+              className="nav-link card-action-link"
             >
               GitHub
             </a>
@@ -220,9 +221,11 @@ function ProjectsPage() {
         <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Software Projects
         </h2>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {softwareProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+            <Reveal key={project.title}>
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -231,9 +234,11 @@ function ProjectsPage() {
         <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Software Management Projects
         </h2>
-        <div className="grid gap-4 md:grid-cols-1">
+        <div className="stagger grid gap-4 md:grid-cols-1">
           {softwareManagementProjects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+            <Reveal key={project.title}>
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </section>

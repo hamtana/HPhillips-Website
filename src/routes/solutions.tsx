@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { Reveal } from "../components/Reveal";
 
 const servicePillars = [
   {
@@ -182,21 +183,20 @@ function SolutionsPage() {
         </div>
       </section>
 
-      <section className="mt-8 space-y-4">
+      <section className="stagger mt-8 space-y-4">
         {servicePillars.map((pillar) => (
-          <article
-            key={pillar.title}
-            className="island-shell rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--amber)_35%,var(--line))]"
-          >
-            <h2 className="mb-3 text-xl font-semibold text-[var(--ink)]">
-              {pillar.title}
-            </h2>
-            <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
-              {pillar.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </article>
+          <Reveal key={pillar.title}>
+            <article className="panel p-6">
+              <h2 className="mb-3 text-xl font-semibold text-[var(--ink)]">
+                {pillar.title}
+              </h2>
+              <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
+                {pillar.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
         ))}
       </section>
 
@@ -204,21 +204,20 @@ function SolutionsPage() {
         <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Services I Can Provide
         </h2>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="stagger grid gap-4 md:grid-cols-3">
           {servicesICanProvide.map((service) => (
-            <article
-              key={service.title}
-              className="island-shell rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--amber)_35%,var(--line))]"
-            >
-              <h3 className="mb-3 text-lg font-semibold text-[var(--ink)]">
-                {service.title}
-              </h3>
-              <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
-                {service.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
+            <Reveal key={service.title}>
+              <article className="panel h-full p-5">
+                <h3 className="mb-3 text-lg font-semibold text-[var(--ink)]">
+                  {service.title}
+                </h3>
+                <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
+                  {service.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -227,35 +226,34 @@ function SolutionsPage() {
         <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Project Evidence
         </h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="stagger grid gap-4 md:grid-cols-2">
           {projectEvidence.map((project) => (
-            <article
-              key={project.name}
-              className="island-shell rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--amber)_35%,var(--line))]"
-            >
-              <h3 className="mb-2 text-lg font-semibold text-[var(--ink)]">
-                {project.name}
-              </h3>
-              <p className="mb-3 text-sm text-[var(--ink-soft)]">
-                {project.detail}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
+            <Reveal key={project.name}>
+              <article className="panel h-full p-5">
+                <h3 className="mb-2 text-lg font-semibold text-[var(--ink)]">
+                  {project.name}
+                </h3>
+                <p className="mb-3 text-sm text-[var(--ink-soft)]">
+                  {project.detail}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="mt-8 grid gap-4 lg:grid-cols-2">
-        <article className="island-shell rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--amber)_35%,var(--line))]">
+        <article className="panel p-6">
           <p className="island-kicker mb-2">Ideal Clients</p>
           <h2 className="mb-3 text-2xl font-semibold text-[var(--ink)]">
             Who this service is best for
@@ -267,7 +265,7 @@ function SolutionsPage() {
           </ul>
         </article>
 
-        <article className="island-shell rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--amber)_35%,var(--line))]">
+        <article className="panel p-6">
           <p className="island-kicker mb-2">Project Fit</p>
           <h2 className="mb-3 text-2xl font-semibold text-[var(--ink)]">
             Common engagements I can help with
