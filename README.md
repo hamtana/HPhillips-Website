@@ -1,210 +1,131 @@
-Welcome to your new TanStack Start app!
+# HPhillips Website
 
-# Getting Started
+A personal portfolio website that presents Hamish Phillips’ work, capabilities, and contact details in a clean, modern, interactive format.
 
-To run this application:
+## Portfolio Overview (Client-Facing)
+
+This website is designed to:
+
+- Showcase selected projects and practical outcomes
+- Communicate technical capability in a clear, approachable way
+- Reflect a distinct visual identity (clean, ocean-inspired, modern)
+- Make it easy for potential clients/employers to understand experience and get in touch
+
+### What visitors can expect
+
+- A polished, responsive experience across devices
+- Clear project storytelling focused on value and results
+- Lightweight interactions and motion to improve engagement without distraction
+- Consistent visual language, typography, and spacing across pages
+
+### Design direction
+
+The site uses a custom design system with:
+
+- A curated colour palette driven by reusable CSS variables
+- A strong but readable typographic pairing (`Orbitron` for display, `Space Grotesk` for body/UI)
+- Consistent spacing rhythm for clarity and visual balance
+- Dark mode support through token-based theming
+
+---
+
+## Developer Guide (Technical)
+
+This section is for developers maintaining or extending the project.
+
+## Tech stack
+
+- TanStack Start
+- TanStack Router (file-based routing)
+- React
+- Tailwind CSS
+- shadcn/ui
+- Nitro (production server output)
+
+## Getting started
+
+Install dependencies and run development mode:
+
+```bash
+pnpm install
+pnpm dev
+```
+
+If you prefer npm:
 
 ```bash
 npm install
 npm run dev
 ```
 
-# Building For Production
+## Build for production
 
-To build this application for production:
+```bash
+pnpm build
+```
+
+Or with npm:
 
 ```bash
 npm run build
+```
+
+## Run production build locally
+
+```bash
+node dist/server/index.mjs
 ```
 
 ## Styling
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+Global styles and design tokens live in `src/styles.css`.
 
-### Removing Tailwind CSS
+Key styling rules:
 
-If you prefer not to use Tailwind CSS:
+- Reuse existing CSS variables (tokens) for colours and theming
+- Avoid hard-coded colour literals where matching tokens exist
+- Follow established spacing scale and Tailwind utility patterns
+- Preserve dark mode support by defining token changes in both `:root` and `.dark` where needed
 
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+## shadcn/ui components
 
-
-## Deploy with Nitro
-
-This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
-
-```bash
-npm run build
-node dist/server/index.mjs
-```
-
-The build output is a self-contained Node server. To deploy, push the `dist/` directory to your host (Render, Fly.io, your own VPS, etc.) and run the server command above.
-
-For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
-
-
-## Shadcn
-
-Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
+Use the latest shadcn CLI when adding components:
 
 ```bash
 pnpm dlx shadcn@latest add button
 ```
 
-
-
 ## Routing
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
+Routes are file-based and live in:
 
-### Adding A Route
+- `src/routes`
 
-To add a new route to your application just add a new file in the `./src/routes` directory.
+The root layout is in:
 
-TanStack will automatically generate the content of the route file for you.
+- `src/routes/__root.tsx`
 
-Now that you have two routes you can use a `Link` component to navigate between them.
+## Deployment
 
-### Adding Links
+The build output is a self-contained Node server via Nitro.
 
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
+Typical deployment flow:
 
-```tsx
-import { Link } from "@tanstack/react-router";
-```
+1. Build the project (`pnpm build`)
+2. Deploy output from `dist/`
+3. Run `node dist/server/index.mjs` on your host
 
-Then anywhere in your JSX you can use it like so:
+This can be deployed to most Node-compatible platforms.
 
-```tsx
-<Link to="/about">About</Link>
-```
+## Notes
 
-This will create a link that will navigate to the `/about` route.
+- Remove scaffold/demo files only when no longer needed
+- Keep documentation and styling guidance in sync with `.github/copilot-instructions.md`
+- Prioritize accessibility, performance, and maintainable component structure
 
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
+## Learn more
 
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+- TanStack: https://tanstack.com
+- TanStack Start: https://tanstack.com/start
+- Tailwind CSS: https://tailwindcss.com/
+- shadcn/ui: https://ui.shadcn.com/
