@@ -168,10 +168,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         </p>
         <div className="mb-4 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="tech-chip"
-            >
+            <span key={tag} className="tech-chip">
               {tag}
             </span>
           ))}
@@ -184,10 +181,19 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               rel="noreferrer"
               className="terminal-link card-action-link"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 12h16m-6-6 6 6-6 6" />
               </svg>
-              <span>Live Demo</span><span className="terminal-cursor" aria-hidden="true" />
+              <span>Live Demo</span>
+              <span className="terminal-cursor" aria-hidden="true" />
             </a>
           ) : null}
           {project.githubUrl ? (
@@ -197,10 +203,19 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               rel="noreferrer"
               className="terminal-link card-action-link"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 12h16m-6-6 6 6-6 6" />
               </svg>
-              <span>GitHub</span><span className="terminal-cursor" aria-hidden="true" />
+              <span>GitHub</span>
+              <span className="terminal-cursor" aria-hidden="true" />
             </a>
           ) : null}
         </div>
