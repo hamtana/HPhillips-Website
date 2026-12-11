@@ -1,22 +1,65 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import ThemeToggle from "./ThemeToggle";
+
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about-us", label: "About Us" },
+  { to: "/solutions", label: "Solutions" },
+  { to: "/projects", label: "Projects" },
+  { to: "/music", label: "Music" },
+  { to: "/contact-us", label: "Contact Us" },
+] as const;
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [playhead, setPlayhead] = useState<{ x: number; y: number; width: number } | null>(null);
+  const linksRef = useRef<HTMLDivElement>(null);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
-  function closeMobileMenu() {
-    setIsMobileMenuOpen(false);
-  }
+  useEffect(() => {
+    const container = linksRef.current;
+    if (!container) return;
+
+    let active = true;
+    function measurePlayhead() {
+      if (!container || !active) return;
+      const current = container.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+      if (!current) {
+        setPlayhead(null);
+        return;
+      }
+      const bounds = container.getBoundingClientRect();
+      const item = current.getBoundingClientRect();
+      if (item.width === 0 || item.height === 0) return;
+      setPlayhead({
+        x: item.left - bounds.left - container.clientLeft,
+        y: item.bottom - bounds.top - container.clientTop - 2,
+        width: item.width,
+      });
+    }
+
+    measurePlayhead();
+    const observer = typeof ResizeObserver === "undefined"
+      ? null
+      : new ResizeObserver(measurePlayhead);
+    observer?.observe(container);
+    container.querySelectorAll("a").forEach((link) => observer?.observe(link));
+    window.addEventListener("resize", measurePlayhead);
+    void document.fonts?.ready.then(measurePlayhead);
+
+    return () => {
+      active = false;
+      observer?.disconnect();
+      window.removeEventListener("resize", measurePlayhead);
+    };
+  }, [pathname, isMobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--header-bg)] px-4 backdrop-blur-lg">
-      <nav className="page-wrap flex flex-wrap items-center gap-x-3 gap-y-2 py-3 sm:py-4">
-        <h2 className="m-0 flex-shrink-0 text-base font-semibold tracking-tight">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm text-[var(--ink)] no-underline shadow-[0_8px_24px_rgba(22,77,130,0.3)] sm:px-4 sm:py-2"
-          >
+    <header className="site-header">
+      <nav className="page-wrap site-header-inner">
+        <h2 className="m-0">
+          <Link to="/" className="site-brand" onClick={() => setIsMobileMenuOpen(false)}>
             <img
               src="/logo/Logo-V3.png"
               alt="Phillips Music and Tech logo"
@@ -26,11 +69,11 @@ export default function Header() {
           </Link>
         </h2>
 
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="site-header-controls">
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--chip-line)] bg-[var(--chip-bg)] text-[var(--ink)] transition hover:bg-[var(--link-bg-hover)] sm:hidden"
+            className="site-menu-toggle"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav"
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -54,79 +97,26 @@ export default function Header() {
           </button>
         </div>
 
-        <div
-          id="mobile-nav"
-          className={`order-3 w-full text-sm font-semibold ${
-            isMobileMenuOpen ? "block" : "hidden"
-          } sm:order-none sm:block sm:w-auto`}
-        >
-          <div className="mt-1 flex flex-col gap-y-2 rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4 sm:mt-0 sm:flex-row sm:items-center sm:gap-x-4 sm:gap-y-1 sm:border-0 sm:bg-transparent sm:p-0 sm:pb-0">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              Home
-            </Link>
-            <Link
-              to="/about-us"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              About Us
-            </Link>
-            <Link
-              to="/solutions"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              Solutions
-            </Link>
-            <Link
-              to="/projects"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              Projects
-            </Link>
-            <Link
-              to="/music"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              Music
-            </Link>
-            <Link
-              to="/contact-us"
-              className="inline-flex items-center justify-center rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]"
-              activeProps={{
-                className:
-                  "inline-flex items-center justify-center rounded-full border border-[var(--amber)] bg-[rgba(47,158,222,0.14)] px-4 py-2 text-[var(--ink)] no-underline shadow-[0_6px_18px_rgba(22,77,130,0.12)] transition hover:-translate-y-0.5 hover:bg-[var(--link-bg-hover)]",
-              }}
-              onClick={closeMobileMenu}
-            >
-              Contact Us
-            </Link>
+        <div id="mobile-nav" className={`site-nav${isMobileMenuOpen ? " is-open" : ""}`}>
+          <div ref={linksRef} className={`site-nav-links${playhead ? " has-playhead" : ""}`}>
+            {links.map(({ to, label }) => (
+              <Link
+                key={to}
+                to={to}
+                className="site-nav-link"
+                activeOptions={{ exact: to === "/" }}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            ))}
+            {playhead && (
+              <span
+                aria-hidden="true"
+                className="site-nav-playhead"
+                style={{ transform: `translate(${playhead.x}px, ${playhead.y}px) scaleX(${playhead.width})` }}
+              />
+            )}
           </div>
         </div>
       </nav>

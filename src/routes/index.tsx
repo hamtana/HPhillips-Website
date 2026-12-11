@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,40 +40,88 @@ export const Route = createFileRoute("/")({
 });
 
 function App() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [waveRunning, setWaveRunning] = useState(false);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    let inView = typeof IntersectionObserver === "undefined";
+    function updateWave() {
+      setWaveRunning(inView && document.visibilityState === "visible");
+    }
+
+    const observer = typeof IntersectionObserver === "undefined"
+      ? null
+      : new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting;
+          updateWave();
+        });
+    observer?.observe(hero);
+    document.addEventListener("visibilitychange", updateWave);
+    updateWave();
+
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", updateWave);
+    };
+  }, []);
+
   return (
     <main className="page-wrap px-4 pb-8 pt-14">
-      <section className="island-shell three-d-hero rise-in relative overflow-hidden rounded-[2rem] px-6 py-10 sm:px-10 sm:py-14">
-        <div className="hero-orb hero-orb-a pointer-events-none absolute -left-20 -top-24 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(79,184,178,0.32),transparent_66%)]" />
-        <div className="hero-orb hero-orb-b pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
-        <div className="hero-orb hero-orb-c pointer-events-none absolute right-[24%] top-[10%] h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(67,149,232,0.34),transparent_70%)]" />
-        <p className="island-kicker mb-3">Software x Sound</p>
-        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--ink)] sm:text-6xl">
-          Phillips Music and Tech.
-        </h1>
-        <p className="mb-8 max-w-2xl text-base text-[var(--ink-soft)] sm:text-lg">
-          Run by Hamish Phillips, software development, live sound and audio
-          production services tailored to practical business and creative
-          outcomes.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            to="/solutions"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--amber)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
-          >
-            View Software Solutions
-          </Link>
-          <Link
-            to="/projects"
-            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
-          >
-            View My Work
-          </Link>
-          <Link
-            to="/contact-us"
-            className="rounded-full border border-[rgba(85,198,255,0.5)] bg-[rgba(29,63,98,0.88)] px-5 py-2.5 text-sm font-semibold text-[#f3fbff] no-underline shadow-[0_8px_22px_rgba(12,30,58,0.4)] transition hover:-translate-y-0.5 hover:bg-[rgba(35,75,115,0.95)]"
-          >
-            Contact Us
-          </Link>
+      <section ref={heroRef} className="panel hero relative overflow-hidden px-6 py-10 sm:px-10 sm:py-14">
+        <svg className={`hero-wave${waveRunning ? " is-running" : ""}`} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-200 100h110l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140" />
+        </svg>
+        <div className="hero-content">
+          <p className="kicker mb-3">Software x Sound</p>
+          <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--ink)] sm:text-6xl">
+            <span className="hero-title-part">Phillips</span>{" "}
+            <span className="hero-title-part">Music</span>{" "}
+            <span className="hero-title-part">and</span>{" "}
+            <span className="hero-title-part">Tech.</span>
+          </h1>
+          <svg className="hero-meter mb-6" viewBox="0 0 168 12" aria-hidden="true">
+            <defs>
+              <clipPath id="hero-meter-level">
+                <rect className="hero-meter-fill" x="0" y="0" width="112" height="12" />
+              </clipPath>
+            </defs>
+            <g fill="var(--meter-off)">
+              {Array.from({ length: 24 }, (_, index) => (
+                <rect key={index} x={index * 7} y="0" width="4" height="12" />
+              ))}
+            </g>
+            <g clipPath="url(#hero-meter-level)" fill="var(--amber-glow)">
+              {Array.from({ length: 24 }, (_, index) => (
+                <rect
+                  key={index}
+                  className={index >= 14 ? "hero-meter-tail" : undefined}
+                  x={index * 7}
+                  y="0"
+                  width="4"
+                  height="12"
+                />
+              ))}
+            </g>
+          </svg>
+          <p className="mb-8 max-w-2xl text-base text-[var(--ink-soft)] sm:text-lg">
+            Run by Hamish Phillips, software development, live sound and audio
+            production services tailored to practical business and creative
+            outcomes.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/solutions" className="button-primary hero-cta hero-cta-primary">
+              View Software Solutions
+            </Link>
+            <Link to="/projects" className="button-secondary hero-cta">
+              View My Work
+            </Link>
+            <Link to="/contact-us" className="button-ghost hero-cta">
+              Contact Us
+            </Link>
+          </div>
         </div>
       </section>
 
