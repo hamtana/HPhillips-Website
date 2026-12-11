@@ -17,8 +17,8 @@
     /* ---- Brand / atmospheric tokens (light = "paper console") ---- */
     --ink: #17191c;
     --ink-soft: #5c5f63;
-    --amber: #9a5a00; /* darkened for contrast on light surfaces */
-    --amber-glow: #ffb000; /* decorative only (glows, meters), not body text */
+    --brand-blue: #006b78; /* darkened for contrast on light surfaces */
+    --brand-blue-glow: #8ffcf9; /* logo cyan for decorative accents */
     --signal: #1f8a4c; /* "signal OK" LED green */
     --clip: #c62828; /* clip / error red */
     --paper: #f4f1ea;
@@ -27,13 +27,13 @@
     --surface-strong: rgba(251, 250, 246, 0.97);
     --line: rgba(23, 25, 28, 0.12);
     --inset-glint: rgba(255, 255, 255, 0.7);
-    --kicker: #9a5a00;
+    --kicker: #006b78;
     --bg-base: #f4f1ea;
     --header-bg: rgba(244, 241, 234, 0.85);
     --chip-bg: rgba(23, 25, 28, 0.05);
     --chip-line: rgba(23, 25, 28, 0.14);
-    --link-bg-hover: rgba(154, 90, 0, 0.1);
-    --hero-a: rgba(255, 176, 0, 0.14);
+    --link-bg-hover: rgba(0, 107, 120, 0.1);
+    --hero-a: rgba(143, 252, 249, 0.14);
     --hero-b: rgba(31, 138, 76, 0.07);
     --meter-off: rgba(23, 25, 28, 0.1);
 
@@ -44,7 +44,7 @@
     --card-foreground: #17191c;
     --popover: #fbfaf6;
     --popover-foreground: #17191c;
-    --primary: #9a5a00;
+    --primary: #006b78;
     --primary-foreground: #fffaf0;
     --secondary: #e9e5db;
     --secondary-foreground: #17191c;
@@ -56,20 +56,20 @@
     --destructive-foreground: #ffffff;
     --border: rgba(23, 25, 28, 0.12);
     --input: rgba(23, 25, 28, 0.18);
-    --ring: #9a5a00;
-    --chart-1: #9a5a00;
+    --ring: #006b78;
+    --chart-1: #006b78;
     --chart-2: #1f8a4c;
     --chart-3: #1b6e8a;
     --chart-4: #c62828;
     --chart-5: #6b4fa0;
     --sidebar: #fbfaf6;
     --sidebar-foreground: #17191c;
-    --sidebar-primary: #9a5a00;
+    --sidebar-primary: #006b78;
     --sidebar-primary-foreground: #fffaf0;
     --sidebar-accent: #e9e5db;
     --sidebar-accent-foreground: #17191c;
     --sidebar-border: rgba(23, 25, 28, 0.12);
-    --sidebar-ring: #9a5a00;
+    --sidebar-ring: #006b78;
 
     --radius: 0.5rem;
 
@@ -89,8 +89,8 @@
     /* ---- Brand / atmospheric tokens (dark = "late night in the studio") ---- */
     --ink: #e8e6e1;
     --ink-soft: #9a9a94;
-    --amber: #ffb000;
-    --amber-glow: #ffb000;
+    --brand-blue: #8ffcf9;
+    --brand-blue-glow: #8ffcf9;
     --signal: #3ddc84;
     --clip: #ff5252;
     --paper: #0e1012;
@@ -99,13 +99,13 @@
     --surface-strong: rgba(27, 31, 35, 0.97);
     --line: rgba(232, 230, 225, 0.1);
     --inset-glint: rgba(255, 255, 255, 0.06);
-    --kicker: #ffb000;
+    --kicker: #8ffcf9;
     --bg-base: #0e1012;
     --header-bg: rgba(14, 16, 18, 0.85);
     --chip-bg: rgba(232, 230, 225, 0.06);
     --chip-line: rgba(232, 230, 225, 0.14);
-    --link-bg-hover: rgba(255, 176, 0, 0.1);
-    --hero-a: rgba(255, 176, 0, 0.1);
+    --link-bg-hover: rgba(143, 252, 249, 0.1);
+    --hero-a: rgba(143, 252, 249, 0.1);
     --hero-b: rgba(61, 220, 132, 0.05);
     --meter-off: rgba(232, 230, 225, 0.08);
 
@@ -116,7 +116,7 @@
     --card-foreground: #e8e6e1;
     --popover: #16191c;
     --popover-foreground: #e8e6e1;
-    --primary: #ffb000;
+    --primary: #8ffcf9;
     --primary-foreground: #14110a;
     --secondary: #1f2327;
     --secondary-foreground: #e8e6e1;
@@ -128,20 +128,20 @@
     --destructive-foreground: #14110a;
     --border: rgba(232, 230, 225, 0.1);
     --input: rgba(232, 230, 225, 0.16);
-    --ring: #ffb000;
-    --chart-1: #ffb000;
+    --ring: #8ffcf9;
+    --chart-1: #8ffcf9;
     --chart-2: #3ddc84;
     --chart-3: #4cc9f0;
     --chart-4: #ff5252;
     --chart-5: #b794f6;
     --sidebar: #12151a;
     --sidebar-foreground: #e8e6e1;
-    --sidebar-primary: #ffb000;
+    --sidebar-primary: #8ffcf9;
     --sidebar-primary-foreground: #14110a;
     --sidebar-accent: #1f2327;
     --sidebar-accent-foreground: #e8e6e1;
     --sidebar-border: rgba(232, 230, 225, 0.1);
-    --sidebar-ring: #ffb000;
+    --sidebar-ring: #8ffcf9;
 }
 
 /* ---- Typography helpers ---- */
@@ -230,7 +230,7 @@
     height: 0.5rem;
     background: repeating-linear-gradient(
         90deg,
-        var(--amber-glow) 0 0.25rem,
+        var(--brand-blue-glow) 0 0.25rem,
         transparent 0.25rem 0.5rem
     );
     mask-image: linear-gradient(
@@ -316,14 +316,14 @@ body {
 }
 
 a {
-    color: var(--amber);
-    text-decoration-color: color-mix(in srgb, var(--amber) 55%, transparent);
+    color: var(--brand-blue);
+    text-decoration-color: color-mix(in srgb, var(--brand-blue) 55%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
 a:hover {
-    color: var(--amber);
+    color: var(--brand-blue);
 }
 
 ::selection {
@@ -453,7 +453,7 @@ button {
     inset: 0;
     width: 100%;
     height: 100%;
-    color: var(--amber);
+    color: var(--brand-blue);
     opacity: 0.08;
     pointer-events: none;
 }
@@ -510,7 +510,7 @@ button {
 .hero-cta-primary:hover,
 .hero-cta-primary:focus-visible {
     color: var(--primary-foreground);
-    box-shadow: 0 0 1rem color-mix(in srgb, var(--amber-glow) 28%, transparent);
+    box-shadow: 0 0 1rem color-mix(in srgb, var(--brand-blue-glow) 28%, transparent);
 }
 
 .hero-cta:not(.hero-cta-primary):hover {
@@ -531,7 +531,7 @@ button {
 .navigation-card:hover,
 .navigation-card:focus-visible {
     color: var(--ink);
-    border-color: color-mix(in srgb, var(--amber) 55%, var(--line));
+    border-color: color-mix(in srgb, var(--brand-blue) 55%, var(--line));
     transform: translateY(-2px);
 }
 
@@ -548,7 +548,7 @@ button {
     height: 1rem;
     align-items: flex-end;
     gap: 0.125rem;
-    color: var(--amber);
+    color: var(--brand-blue);
     opacity: 0.6;
 }
 
@@ -580,7 +580,7 @@ button {
     width: 1.25rem;
     height: 1.25rem;
     margin-top: auto;
-    color: var(--amber);
+    color: var(--brand-blue);
     transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -629,7 +629,7 @@ button {
 
 .terminal-link:hover,
 .terminal-link:focus-visible {
-    color: var(--amber);
+    color: var(--brand-blue);
 }
 
 .terminal-link svg {
@@ -662,7 +662,7 @@ button {
     display: block;
     width: 100%;
     height: 1.5rem;
-    color: var(--amber);
+    color: var(--brand-blue);
 }
 
 .track-waveform path {
@@ -771,7 +771,7 @@ button {
 
 .section-divider {
     margin-block: 2rem;
-    color: var(--amber);
+    color: var(--brand-blue);
 }
 
 .section-divider svg {
@@ -808,7 +808,7 @@ button {
     width: 1.25rem;
     height: 1.25rem;
     flex: none;
-    color: var(--amber);
+    color: var(--brand-blue);
 }
 
 @keyframes card-equaliser-bounce {
@@ -877,7 +877,7 @@ button {
     height: 2px;
     transform: scaleX(0);
     transform-origin: left;
-    background: var(--amber);
+    background: var(--brand-blue);
     transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -1027,7 +1027,7 @@ button {
     bottom: 0;
     left: 0;
     height: 2px;
-    background: var(--amber);
+    background: var(--brand-blue);
 }
 
 .site-nav-playhead {
@@ -1036,7 +1036,7 @@ button {
     left: 0;
     width: 1px;
     height: 2px;
-    background: var(--amber);
+    background: var(--brand-blue);
     pointer-events: none;
     transform-origin: left center;
     transition: transform var(--dur-base) var(--ease-out);

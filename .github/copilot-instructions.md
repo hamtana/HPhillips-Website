@@ -6,10 +6,10 @@ Follow these rules for all UI work in this repository.
 
 Phillips Music and Tech sits between a **recording studio** and an **engineer's terminal**.
 
-- Feel: calm, precise, professional. Dark-first, warm amber accent, restrained.
+- Feel: calm, precise, professional. Dark-first, logo cyan-blue accent, restrained.
 - Think: rack-mounted gear, console meters, status LEDs, monospace labels, hairline borders.
 - Avoid: gradients everywhere, glassmorphism blur stacks, neon sci-fi styling, stock "tech startup" looks, decorative clutter.
-- One accent colour (amber). Green is only for "signal OK" states. Red is only for errors/destructive.
+- One accent colour (logo cyan-blue). Green is only for "signal OK" states. Red is only for errors/destructive.
 
 ## 1) Colour palette (source of truth)
 
@@ -18,7 +18,7 @@ Use the CSS variables defined in `src/styles.css` as the only approved palette.
 ### Brand / atmospheric tokens
 
 - `--ink`, `--ink-soft`: text colours
-- `--amber`, `--amber-glow`: primary accent (`--amber-glow` is decorative only, never for body text)
+- `--brand-blue`, `--brand-blue-glow`: logo cyan-blue accent (`--brand-blue-glow` is decorative only, never for body text)
 - `--signal`: status green. `--clip`: error red
 - `--paper`, `--panel`: base and raised surfaces
 - `--surface`, `--surface-strong`, `--line`, `--inset-glint`
@@ -48,7 +48,7 @@ The old ocean tokens (`--sea-ink`, `--sea-ink-soft`, `--lagoon`, `--lagoon-deep`
 | --------------------------- | --------------------- |
 | `--sea-ink`                 | `--ink`               |
 | `--sea-ink-soft`            | `--ink-soft`          |
-| `--lagoon`, `--lagoon-deep` | `--amber`             |
+| `--lagoon`, `--lagoon-deep` | `--brand-blue`        |
 | `--palm`                    | `--signal`            |
 | `--sand`, `--foam`          | `--paper` / `--panel` |
 
@@ -108,7 +108,7 @@ Use these sparingly. One or two per section is plenty.
 
 - Motion is subtle and functional: short fades, small translate on hover, meter animations on load at most.
 - Always honour `prefers-reduced-motion`.
-- Text contrast must meet WCAG AA in both themes. `--amber-glow` must not be used for text on light backgrounds.
+- Text contrast must meet WCAG AA in both themes. `--brand-blue-glow` must not be used for text on light backgrounds.
 - Focus states must be clearly visible (use `--ring`). Never remove outlines without a replacement.
 - Interactive targets at least 44px on touch.
 - Semantic HTML first (`nav`, `main`, `section`, headings in order).
