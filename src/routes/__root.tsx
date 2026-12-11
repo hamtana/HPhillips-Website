@@ -51,7 +51,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(67,149,232,0.3)]">
+      <body className="font-sans antialiased [overflow-wrap:anywhere]">
         <Header />
         {children}
         <Footer />

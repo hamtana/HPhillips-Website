@@ -39,10 +39,8 @@ const Toast = React.forwardRef<
         ref={ref}
         role="status"
         className={cn(
-          "pointer-events-auto relative mb-3 flex w-full items-start justify-between gap-4 overflow-hidden rounded-md border p-4 shadow-lg transition-all",
-          variant === "destructive"
-            ? "border-[rgba(164,55,55,0.35)] bg-[rgba(64,18,18,0.96)] text-[#ffe9e9]"
-            : "border-[var(--line)] bg-[var(--surface-strong)] text-[var(--ink)]",
+          "panel toast pointer-events-auto relative mb-3 flex w-full items-start justify-between gap-4 overflow-hidden p-4",
+          variant === "destructive" && "toast-destructive",
           className,
         )}
         {...props}
@@ -51,7 +49,7 @@ const Toast = React.forwardRef<
         <button
           type="button"
           onClick={() => onOpenChange?.(false)}
-          className="rounded-md p-1 text-current/70 transition hover:text-current"
+          className="rounded-md p-1 text-current/70 hover:text-current"
           aria-label="Close notification"
         >
           <X className="h-4 w-4" />
