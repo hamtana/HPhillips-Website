@@ -94,7 +94,7 @@ function App() {
                 <rect key={index} x={index * 7} y="0" width="4" height="12" />
               ))}
             </g>
-            <g clipPath="url(#hero-meter-level)" fill="var(--amber-glow)">
+            <g clipPath="url(#hero-meter-level)" fill="var(--brand-blue-glow)">
               {Array.from({ length: 24 }, (_, index) => (
                 <rect
                   key={index}
