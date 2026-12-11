@@ -205,7 +205,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               >
                 <path d="M4 12h16m-6-6 6 6-6 6" />
               </svg>
-              <span>Live Demo</span>
+              <span>Site Link</span>
               <span className="terminal-cursor" aria-hidden="true" />
             </a>
           ) : null}
