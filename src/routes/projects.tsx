@@ -22,6 +22,7 @@ const softwareProjects: ProjectItem[] = [
       "OpenStreetMap",
       "Supabase PostgresSQL",
     ],
+    demoUrl: "https://sportsfield.co.nz",
   },
   {
     title: "Nichol's Website 2.0",
