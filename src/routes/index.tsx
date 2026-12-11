@@ -46,10 +46,10 @@ function App() {
         <div className="hero-orb hero-orb-b pointer-events-none absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(47,106,74,0.18),transparent_66%)]" />
         <div className="hero-orb hero-orb-c pointer-events-none absolute right-[24%] top-[10%] h-32 w-32 rounded-full bg-[radial-gradient(circle,rgba(67,149,232,0.34),transparent_70%)]" />
         <p className="island-kicker mb-3">Software x Sound</p>
-        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--sea-ink)] sm:text-6xl">
+        <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--ink)] sm:text-6xl">
           Phillips Music and Tech.
         </h1>
-        <p className="mb-8 max-w-2xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
+        <p className="mb-8 max-w-2xl text-base text-[var(--ink-soft)] sm:text-lg">
           Run by Hamish Phillips, software development, live sound and audio
           production services tailored to practical business and creative
           outcomes.
@@ -57,13 +57,13 @@ function App() {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/solutions"
-            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--lagoon-deep)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
+            className="rounded-full border border-[rgba(50,143,151,0.3)] bg-[rgba(79,184,178,0.14)] px-5 py-2.5 text-sm font-semibold text-[var(--amber)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(79,184,178,0.24)]"
           >
             View Software Solutions
           </Link>
           <Link
             to="/projects"
-            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
+            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
           >
             View My Work
           </Link>
@@ -117,17 +117,17 @@ function App() {
             className="island-shell feature-card tilt-card rise-in rounded-2xl p-5 no-underline"
             style={{ animationDelay: `${index * 90 + 80}ms` }}
           >
-            <h2 className="mb-2 text-base font-semibold text-[var(--sea-ink)]">
+            <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
               {title}
             </h2>
-            <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{desc}</p>
+            <p className="m-0 text-sm text-[var(--ink-soft)]">{desc}</p>
           </Link>
         ))}
       </section>
 
       <section className="island-shell mt-8 rounded-2xl p-6">
         <p className="island-kicker mb-2">What I Do</p>
-        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--sea-ink-soft)]">
+        <ul className="m-0 list-disc space-y-2 pl-5 text-sm text-[var(--ink-soft)]">
           <li>
             Build clean and reliable software with modern deployment workflows.
           </li>

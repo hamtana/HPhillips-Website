@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 
@@ -76,6 +76,13 @@
     /* ---- Fonts ---- */
     --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+    /* ---- Shared motion ---- */
+    --ease-out: ease-out;
+    --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 180ms;
+    --dur-base: 240ms;
+    --dur-slow: 640ms;
 }
 
 .dark {
@@ -174,6 +181,24 @@
     box-shadow: 0 0 0.5rem var(--signal);
 }
 
+/* Scroll reveal: content remains visible when reduced motion is requested. */
+.reveal {
+    opacity: 0;
+    transform: translateY(0.75rem);
+    transition:
+        opacity var(--dur-slow) var(--ease-entrance),
+        transform var(--dur-slow) var(--ease-entrance);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger > * {
+    transition-delay: calc(var(--i, 0) * 80ms);
+}
+
 /* Level-meter divider: segmented bar, lit portion in amber */
 .meter-divider {
     height: 0.5rem;
@@ -191,17 +216,9 @@
     opacity: 0.9;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-
 @theme inline {
     --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -248,7 +265,7 @@ body,
 
 body {
     margin: 0;
-    color: var(--sea-ink);
+    color: var(--foreground);
     font-family: var(--font-sans);
     background-color: var(--bg-base);
     background:
@@ -262,15 +279,9 @@ body {
             var(--hero-b),
             transparent 62%
         ),
-        radial-gradient(
-            720px 380px at 50% 115%,
-            rgba(63, 210, 255, 0.16),
-            transparent 68%
-        ),
         linear-gradient(
             180deg,
-            color-mix(in oklab, var(--sand) 88%, #152232) 0%,
-            var(--foam) 44%,
+            var(--paper) 0%,
             var(--bg-base) 100%
         );
     overflow-x: hidden;
@@ -278,62 +289,33 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.16;
-    background:
-        radial-gradient(
-            circle at 20% 15%,
-            rgba(255, 255, 255, 0.26),
-            transparent 34%
-        ),
-        radial-gradient(
-            circle at 78% 26%,
-            rgba(65, 196, 255, 0.22),
-            transparent 42%
-        ),
-        radial-gradient(
-            circle at 42% 82%,
-            rgba(45, 124, 255, 0.16),
-            transparent 36%
-        );
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    opacity: 0.14;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-    background-size: 28px 28px;
-    mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
-}
-
 a {
-    color: var(--lagoon-deep);
-    text-decoration-color: rgba(89, 194, 255, 0.55);
+    color: var(--amber);
+    text-decoration-color: color-mix(in srgb, var(--amber) 55%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
 a:hover {
-    color: #86e8ff;
+    color: var(--amber);
+}
+
+::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
 }
 
 code {
     font-size: 0.9em;
     border: 1px solid var(--line);
-    background: color-mix(in oklab, var(--surface-strong) 82%, white 18%);
+    background: var(--surface-strong);
     border-radius: 7px;
-    padding: 2px 7px;
+    padding: 0.125rem 0.5rem;
 }
 
 pre code {
@@ -348,17 +330,13 @@ pre code {
 .prose pre {
     border: 1px solid var(--line);
     border-radius: 12px;
-    background: #1d2e45;
-    color: #e8efff;
+    background: var(--panel);
+    color: var(--ink);
 }
 
 .page-wrap {
     width: min(1080px, calc(100% - 2rem));
     margin-inline: auto;
-}
-
-.display-title {
-    font-family: "Orbitron", "Space Grotesk", sans-serif;
 }
 
 .island-shell {
@@ -397,7 +375,7 @@ pre code {
 
 .feature-card:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--lagoon-deep) 35%, var(--line));
+    border-color: color-mix(in oklab, var(--amber) 35%, var(--line));
 }
 
 .tilt-card {
@@ -498,10 +476,56 @@ button,
 .island-shell,
 a {
     transition:
-        background-color 180ms ease,
-        color 180ms ease,
-        border-color 180ms ease,
-        transform 180ms ease;
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+}
+
+button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font: inherit;
+}
+
+.button-primary,
+.button-secondary,
+.button-ghost {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius);
+    padding: 0.5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+}
+
+.button-primary {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.button-secondary {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--foreground);
+}
+
+.button-ghost {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--foreground);
+}
+
+.button-primary:hover,
+.button-secondary:hover,
+.button-ghost:hover {
+    transform: translateY(-1px);
 }
 
 .island-kicker {
@@ -512,14 +536,10 @@ a {
     color: var(--kicker);
 }
 
-.light .nav-link::after {
-    background: linear-gradient(90deg, var(--lagoon-deep), #5cb4d8);
-}
-
 .nav-link {
     position: relative;
     text-decoration: none;
-    color: var(--sea-ink-soft);
+    color: var(--ink-soft);
 }
 
 .nav-link::after {
@@ -531,13 +551,13 @@ a {
     height: 2px;
     transform: scaleX(0);
     transform-origin: left;
-    background: linear-gradient(90deg, var(--lagoon), #9cefff);
-    transition: transform 170ms ease;
+    background: var(--amber);
+    transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .nav-link:hover,
 .nav-link.is-active {
-    color: var(--sea-ink);
+    color: var(--ink);
 }
 
 .nav-link:hover::after,
@@ -546,7 +566,7 @@ a {
 }
 
 .rise-in {
-    animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: rise-in 700ms var(--ease-entrance) both;
 }
 
 @keyframes rise-in {
@@ -598,6 +618,23 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .stagger > * {
+        transition-delay: 0ms;
+    }
+
     .tilt-card,
     .tilt-card:hover,
     .tilt-card > *,

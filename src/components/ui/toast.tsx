@@ -42,7 +42,7 @@ const Toast = React.forwardRef<
           "pointer-events-auto relative mb-3 flex w-full items-start justify-between gap-4 overflow-hidden rounded-md border p-4 shadow-lg transition-all",
           variant === "destructive"
             ? "border-[rgba(164,55,55,0.35)] bg-[rgba(64,18,18,0.96)] text-[#ffe9e9]"
-            : "border-[var(--line)] bg-[var(--surface-strong)] text-[var(--sea-ink)]",
+            : "border-[var(--line)] bg-[var(--surface-strong)] text-[var(--ink)]",
           className,
         )}
         {...props}

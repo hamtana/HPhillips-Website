@@ -64,10 +64,10 @@ function MusicPage() {
     <main className="page-wrap px-4 py-12">
       <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
         <p className="island-kicker mb-2">Music</p>
-        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--sea-ink)] sm:text-5xl">
+        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Live sound, audio production, and performance.
         </h1>
-        <p className="max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+        <p className="max-w-3xl text-base leading-8 text-[var(--ink-soft)]">
           I have hands-on experience in live sound engineering, studio
           production, and performance.
         </p>
@@ -93,16 +93,16 @@ function MusicPage() {
             className="island-shell tilt-card rise-in rounded-2xl p-5"
             style={{ animationDelay: `${idx * 100 + 100}ms` }}
           >
-            <h2 className="mb-2 text-lg font-semibold text-[var(--sea-ink)]">
+            <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">
               {title}
             </h2>
-            <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{body}</p>
+            <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
           </article>
         ))}
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-semibold text-[var(--sea-ink)]">
+        <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Featured Music Projects
         </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -111,10 +111,10 @@ function MusicPage() {
               key={project.title}
               className="island-shell tilt-card rounded-2xl p-5"
             >
-              <h3 className="mb-2 text-xl font-semibold text-[var(--sea-ink)]">
+              <h3 className="mb-2 text-xl font-semibold text-[var(--ink)]">
                 {project.title}
               </h3>
-              <p className="mb-4 text-sm text-[var(--sea-ink-soft)]">
+              <p className="mb-4 text-sm text-[var(--ink-soft)]">
                 {project.description}
               </p>
               <audio controls className="w-full">
@@ -125,7 +125,7 @@ function MusicPage() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]"
+                    className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
                   >
                     {tag}
                   </span>

@@ -14,7 +14,7 @@ export default function NotFound() {
           This page does not exist
         </h2>
 
-        <p className="mt-3 text-sm text-[var(--sea-ink-soft)] sm:text-base">
+        <p className="mt-3 text-sm text-[var(--ink-soft)] sm:text-base">
           We couldn&apos;t find the page you were looking for. It may have been
           moved, renamed, or never existed.
         </p>

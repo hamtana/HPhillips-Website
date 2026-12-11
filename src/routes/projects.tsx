@@ -159,17 +159,17 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         />
       </div>
       <div className="p-5">
-        <h3 className="mb-2 text-lg font-semibold text-[var(--sea-ink)]">
+        <h3 className="mb-2 text-lg font-semibold text-[var(--ink)]">
           {project.title}
         </h3>
-        <p className="mb-4 text-sm text-[var(--sea-ink-soft)]">
+        <p className="mb-4 text-sm text-[var(--ink-soft)]">
           {project.description}
         </p>
         <div className="mb-4 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]"
+              className="rounded-full border border-[var(--line)] bg-[var(--chip-bg)] px-2.5 py-1 text-xs font-semibold text-[var(--ink-soft)]"
             >
               {tag}
             </span>
@@ -207,17 +207,17 @@ function ProjectsPage() {
     <main className="page-wrap px-4 py-12">
       <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
         <p className="island-kicker mb-2">Recent Software Projects</p>
-        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--sea-ink)] sm:text-5xl">
+        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Featured software and delivery projects.
         </h1>
-        <p className="max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+        <p className="max-w-3xl text-base leading-8 text-[var(--ink-soft)]">
           This reflects the original project portfolio across software builds,
           automation tools, and long-term website management work.
         </p>
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-4 text-2xl font-semibold text-[var(--sea-ink)]">
+        <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Software Projects
         </h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -228,7 +228,7 @@ function ProjectsPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-semibold text-[var(--sea-ink)]">
+        <h2 className="mb-4 text-2xl font-semibold text-[var(--ink)]">
           Software Management Projects
         </h2>
         <div className="grid gap-4 md:grid-cols-1">

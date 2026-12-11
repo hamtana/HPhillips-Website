@@ -41,21 +41,21 @@ function AboutUsPage() {
     <main className="page-wrap px-4 py-12">
       <section className="island-shell rise-in rounded-[1.6rem] p-6 sm:p-8">
         <p className="island-kicker mb-2">About Us</p>
-        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--sea-ink)] sm:text-5xl">
+        <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Passionate software engineer and musician.
         </h1>
-        <p className="max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+        <p className="max-w-3xl text-base leading-8 text-[var(--ink-soft)]">
           I&apos;m a recent graduate from the University of Otago with a passion
           for both software engineering and music production. I take pride in
           writing clean, efficient code and producing high-quality audio.
         </p>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--ink-soft)]">
           Whether I&apos;m developing an app or composing a track, I approach
           every project with creativity, precision, and a strong work ethic. I
           enjoy solving problems, learning new tools and technologies, and
           collaborating with others to bring ideas to life.
         </p>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
+        <p className="mt-4 max-w-3xl text-base leading-8 text-[var(--ink-soft)]">
           I&apos;m excited to contribute to projects that blend tech and
           creativity, and to keep growing as both an engineer and a musician.
         </p>
@@ -81,10 +81,10 @@ function AboutUsPage() {
             className="island-shell tilt-card rise-in rounded-2xl p-5"
             style={{ animationDelay: `${idx * 100 + 90}ms` }}
           >
-            <h2 className="mb-2 text-base font-semibold text-[var(--sea-ink)]">
+            <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
               {title}
             </h2>
-            <p className="m-0 text-sm text-[var(--sea-ink-soft)]">{body}</p>
+            <p className="m-0 text-sm text-[var(--ink-soft)]">{body}</p>
           </article>
         ))}
       </section>
@@ -96,7 +96,7 @@ function AboutUsPage() {
             href="https://hamtana.github.io/HPhillips-CV/"
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--sea-ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
+            className="rounded-full border border-[rgba(67,149,232,0.35)] bg-[rgba(67,149,232,0.18)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-0.5 hover:bg-[rgba(67,149,232,0.24)]"
           >
             Download CV
           </a>
@@ -122,14 +122,14 @@ function AboutUsPage() {
               className="island-shell tilt-card rise-in rounded-2xl p-5"
               style={{ animationDelay: `${idx * 100 + 90}ms` }}
             >
-              <h2 className="mb-2 text-base font-semibold text-[var(--sea-ink)]">
+              <h2 className="mb-2 text-base font-semibold text-[var(--ink)]">
                 {title}
               </h2>
               <a
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-sm text-[var(--sea-ink-soft)] underline"
+                className="text-sm text-[var(--ink-soft)] underline"
               >
                 View Certificate
               </a>
