@@ -1,130 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "../components/Reveal";
-
-type ProjectItem = {
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  demoUrl?: string;
-  githubUrl?: string;
-};
-
-const softwareProjects: ProjectItem[] = [
-  {
-    title: "Sportsfield",
-    description:
-      "A web platform with a focus on getting viewers outside and watching live sport. The website contains an interactive map for users to find local sports fields and view upcoming games, with a backend management dashboard for the client. We have partnered with six associations in the Wellington region, including Capital Football, Wellington Cricket, Wellington Hockey, Wellington Netball and the Wellington Phoenix",
-    image: "/projects/Sportsfield-Image.png",
-    tags: [
-      "Tanstack Start",
-      "Tanstack Router",
-      "OpenStreetMap",
-      "Supabase PostgresSQL",
-    ],
-    demoUrl: "https://sportsfield.co.nz",
-  },
-  {
-    title: "Nichol's Website 2.0",
-    description:
-      "Developing a new website solution for Nichol's Garden, Pet and Landscape Centre. To be released late 2026.",
-    image: "/projects/Nichols-2.0-Website.png",
-    tags: ["Wordpress", "WooCommerce", "IdealPOS", "TailwindCSS"],
-  },
-  {
-    title: "EV Autos",
-    description:
-      "A booking and information platform for a Hutt Valley automotive workshop, with a backend management dashboard for the client.",
-    image: "/projects/EVAutos-Image.png",
-    tags: ["Tanstack Start", "Tanstack Router", "Neon PostgresSQL"],
-    demoUrl: "https://evautos.co.nz",
-  },
-  {
-    title: "Address Verifier",
-    description:
-      "Developing an API that integrates with LINZ data to verify addresses across New Zealand and return JSON address data for form prefill.",
-    image: "/projects/InDevelopment.png",
-    tags: ["Java Spring Boot", "Docker", "Kubernetes"],
-    githubUrl: "https://github.com/hamtana/AddressVerifier",
-  },
-  {
-    title: "Southern Paediatrics Website",
-    description:
-      "Designed and built a website for Southern Paediatrics Ltd, strengthening practical Tailwind and responsive layout skills.",
-    image: "/projects/sp-flat-logo.png",
-    tags: ["Next.js", "Tailwind CSS", "Vercel"],
-    demoUrl: "https://southernpaediatrics.co.nz",
-  },
-  {
-    title: "Monthly File Copier",
-    description:
-      "An automation tool that reduced manual spreadsheet copying and renaming by supporting multiple month/year copy workflows.",
-    image: "/projects/imageNotAvailable.png",
-    tags: ["Java"],
-  },
-  {
-    title: "Review Engine",
-    description:
-      "A lightweight feedback system that routes low-star feedback to private email workflows instead of public review channels.",
-    image: "/projects/reviewEngine.png",
-    tags: ["Docker", "React + Vite", "Node.js", "Tailwind CSS"],
-    demoUrl: "https://review-engine.phillipsmusictech.co.nz",
-    githubUrl: "https://github.com/hamtana/Review-Engine",
-  },
-  {
-    title: "Email Verifier",
-    description:
-      "A Python utility that parses .eml files, extracts links, and reports response codes to prevent broken links in outreach emails.",
-    image: "/projects/imageNotAvailable.png",
-    tags: ["Python"],
-    githubUrl: "https://github.com/hamtana/EmailVerifier",
-  },
-  {
-    title: "HPhillips-CV",
-    description:
-      "Customized a LaTeX CV template into a polished professional resume and learned practical LaTeX workflow fundamentals.",
-    image: "/projects/CV.png",
-    tags: ["LaTeX"],
-    demoUrl: "https://hamtana.github.io/HPhillips-CV/",
-    githubUrl: "https://github.com/hamtana/HPhillips-CV",
-  },
-  {
-    title: "PantryPal",
-    description:
-      "A team-built app that uses AI-assisted recipe generation based on pantry inventory items.",
-    image: "/projects/project1.png",
-    tags: ["React", "Django", "Python"],
-    githubUrl: "https://github.com/hamtana/PantryPal/tree/master",
-  },
-  {
-    title: "Phillips Music & Tech Website",
-    description:
-      "A portfolio and client contact website built to showcase work and support self-employed service inquiries.",
-    image: "/projects/project2.png",
-    tags: ["Vite", "React", "Vercel", "Tailwind CSS"],
-    demoUrl: "https://phillipsmusictech.co.nz",
-    githubUrl: "https://github.com/hamtana/HPhillips-Website",
-  },
-  // {
-  //   title: "Uniform Tracker",
-  //   description:
-  //     "In development: an inventory and uniform issue/management system for a healthcare provider.",
-  //   image: "/projects/InDevelopment.png",
-  //   tags: ["React", "Java Spring Boot", "PostgreSQL"],
-  //   githubUrl: "https://github.com/hamtana/Uniform-Tracker",
-  // },
-];
-
-const softwareManagementProjects: ProjectItem[] = [
-  {
-    title: "Nichols Website Management",
-    description:
-      "Provided website managment for Nichol's Garden, Pet and Landscape Centres since 2022",
-    image: "/projects/nichols.png",
-    tags: ["DNM Framework", "HTML", "CSS"],
-    demoUrl: "https://nichols.co.nz",
-  },
-];
+import {
+  softwareProjects,
+  softwareManagementProjects,
+} from "../data/projects";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -162,14 +41,18 @@ export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
 });
 
-function ProjectCard({ project }: { project: ProjectItem }) {
+function ProjectCard({ project }: { project: typeof softwareProjects[0] }) {
   return (
     <article className="panel project-card h-full overflow-hidden">
       <div className="h-44 overflow-hidden">
         <img
           src={project.image}
           alt={project.title}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
+          width={400}
+          height={300}
         />
       </div>
       <div className="p-5">
@@ -239,7 +122,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
 function ProjectsPage() {
   return (
-    <main className="page-wrap px-4 py-12">
+    <main id="main-content" className="page-wrap px-4 py-12">
       <section className="panel p-6 sm:p-8">
         <p className="kicker mb-2">Recent Software Projects</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
