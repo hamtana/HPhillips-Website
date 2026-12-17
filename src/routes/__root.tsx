@@ -50,23 +50,62 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Hamish Phillips",
+              alternateName: "Phillips Music and Tech",
+              url: "https://phillipsmusictech.co.nz",
+              email: "hamish@phillipsmusictech.co.nz",
+              jobTitle: "Software Engineer and Music Producer",
+              worksFor: {
+                "@type": "Organization",
+                name: "Phillips Music and Tech",
+                url: "https://phillipsmusictech.co.nz",
+              },
+              knowsAbout: [
+                "Software Development",
+                "Web Development",
+                "Backend Development",
+                "Live Sound Engineering",
+                "Audio Production",
+                "Music Production",
+              ],
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Wellington",
+                addressCountry: "New Zealand",
+              },
+            }),
+          }}
+        />
       </head>
       <body className="font-sans antialiased [overflow-wrap:anywhere]">
+        <a href="#main-content" className="skip-to-content">
+          Skip to main content
+        </a>
         <Header />
         {children}
         <Footer />
         <Toaster />
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-          ]}
-        />
+        {import.meta.env.DEV && (
+          <>
+            <TanStackDevtools
+              config={{
+                position: "bottom-right",
+              }}
+              plugins={[
+                {
+                  name: "Tanstack Router",
+                  render: <TanStackRouterDevtoolsPanel />,
+                },
+              ]}
+            />
+          </>
+        )}
         <Scripts />
       </body>
     </html>

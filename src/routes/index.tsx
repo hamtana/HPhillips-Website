@@ -70,7 +70,7 @@ function App() {
   }, []);
 
   return (
-    <main className="page-wrap px-4 pb-8 pt-14">
+    <main id="main-content" className="page-wrap px-4 pb-8 pt-14">
       <section ref={heroRef} className="panel hero relative overflow-hidden px-6 py-10 sm:px-10 sm:py-14">
         <svg className={`hero-wave${waveRunning ? " is-running" : ""}`} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
           <path d="M-200 100h110l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140" />
