@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 
@@ -36,6 +36,15 @@
     --hero-a: rgba(143, 252, 249, 0.14);
     --hero-b: rgba(31, 138, 76, 0.07);
     --meter-off: rgba(23, 25, 28, 0.1);
+
+    /* ---- Neon / futuristic accents ---- */
+    --neon-cyan: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-magenta: #ff00ff;
+    --glow-cyan: 0 0 20px rgba(0, 243, 255, 0.4);
+    --glow-purple: 0 0 20px rgba(188, 19, 254, 0.4);
+    --grid-color: rgba(0, 243, 255, 0.06);
+    --scanline: rgba(0, 0, 0, 0.08);
 
     /* ---- Semantic / shadcn-compatible tokens ---- */
     --background: #f4f1ea;
@@ -109,6 +118,15 @@
     --hero-b: rgba(61, 220, 132, 0.05);
     --meter-off: rgba(232, 230, 225, 0.08);
 
+    /* ---- Neon / futuristic accents (dark) ---- */
+    --neon-cyan: #00f3ff;
+    --neon-purple: #e056ff;
+    --neon-magenta: #ff00ff;
+    --glow-cyan: 0 0 30px rgba(0, 243, 255, 0.6);
+    --glow-purple: 0 0 30px rgba(224, 86, 255, 0.5);
+    --grid-color: rgba(0, 243, 255, 0.15);
+    --scanline: rgba(0, 0, 0, 0.35);
+
     /* ---- Semantic / shadcn-compatible tokens ---- */
     --background: #0e1012;
     --foreground: #e8e6e1;
@@ -146,29 +164,37 @@
 
 /* ---- Typography helpers ---- */
 .display-title {
-    font-family: var(--font-sans);
+    font-family: "Orbitron", var(--font-sans);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.05;
+    text-transform: uppercase;
 }
 
 /* Engineer-style label: "// 01 software" */
 .kicker {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--kicker);
+    color: var(--neon-cyan);
+    font-weight: 600;
+    text-shadow: var(--glow-cyan);
 }
 
 /* ---- Studio motifs ---- */
 
-/* Rack-panel card: hairline border, subtle inner glint */
+/* Rack-panel card: glassmorphism with neon accent */
 .panel {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: inset 0 1px 0 var(--inset-glint);
+}
+
+.panel:hover {
+    border-color: color-mix(in srgb, var(--neon-cyan) 60%, var(--line));
+    box-shadow: inset 0 1px 0 var(--inset-glint), 0 0 15px rgba(0, 243, 255, 0.15);
 }
 
 .toast {
@@ -230,7 +256,7 @@
     height: 0.5rem;
     background: repeating-linear-gradient(
         90deg,
-        var(--brand-blue-glow) 0 0.25rem,
+        var(--neon-cyan) 0 0.25rem,
         transparent 0.25rem 0.5rem
     );
     mask-image: linear-gradient(
@@ -309,21 +335,44 @@ body {
             180deg,
             var(--paper) 0%,
             var(--bg-base) 100%
+        ),
+        linear-gradient(
+            90deg,
+            var(--grid-color) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            var(--grid-color) 1px,
+            transparent 1px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            var(--scanline),
+            var(--scanline) 1px,
+            transparent 1px,
+            transparent 4px
         );
+    background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        40px 40px,
+        40px 40px,
+        100% 4px;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-    color: var(--brand-blue);
-    text-decoration-color: color-mix(in srgb, var(--brand-blue) 55%, transparent);
+    color: var(--neon-cyan);
+    text-decoration-color: color-mix(in srgb, var(--neon-cyan) 55%, transparent);
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
 }
 
 a:hover {
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
 }
 
 ::selection {
@@ -419,6 +468,11 @@ button {
     border: 1px solid var(--primary);
     background: var(--primary);
     color: var(--primary-foreground);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--primary) 50%, transparent);
+}
+
+.button-primary:hover {
+    box-shadow: 0 0 25px var(--primary), 0 0 40px color-mix(in srgb, var(--neon-purple) 40%, transparent);
 }
 
 .button-secondary {
@@ -453,7 +507,7 @@ button {
     inset: 0;
     width: 100%;
     height: 100%;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
     opacity: 0.08;
     pointer-events: none;
 }
@@ -510,7 +564,7 @@ button {
 .hero-cta-primary:hover,
 .hero-cta-primary:focus-visible {
     color: var(--primary-foreground);
-    box-shadow: 0 0 1rem color-mix(in srgb, var(--brand-blue-glow) 28%, transparent);
+    box-shadow: var(--glow-cyan), 0 0 30px color-mix(in srgb, var(--neon-purple) 35%, transparent);
 }
 
 .hero-cta:not(.hero-cta-primary):hover {
@@ -531,7 +585,7 @@ button {
 .navigation-card:hover,
 .navigation-card:focus-visible {
     color: var(--ink);
-    border-color: color-mix(in srgb, var(--brand-blue) 55%, var(--line));
+    border-color: color-mix(in srgb, var(--neon-cyan) 55%, var(--line));
     transform: translateY(-2px);
 }
 
@@ -548,7 +602,7 @@ button {
     height: 1rem;
     align-items: flex-end;
     gap: 0.125rem;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
     opacity: 0.6;
 }
 
@@ -580,7 +634,7 @@ button {
     width: 1.25rem;
     height: 1.25rem;
     margin-top: auto;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
     transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -617,6 +671,14 @@ button {
     color: var(--ink-soft);
     font-family: var(--font-mono);
     font-size: 0.75rem;
+    font-weight: 600;
+    text-shadow: 0 0 8px color-mix(in srgb, var(--neon-cyan) 30%, transparent);
+}
+
+.tech-chip:hover {
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
 }
 
 .terminal-link {
@@ -629,7 +691,8 @@ button {
 
 .terminal-link:hover,
 .terminal-link:focus-visible {
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
 }
 
 .terminal-link svg {
@@ -662,7 +725,7 @@ button {
     display: block;
     width: 100%;
     height: 1.5rem;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
 }
 
 .track-waveform path {
@@ -671,6 +734,7 @@ button {
     stroke-width: 1;
     stroke-dasharray: 100;
     stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 6px var(--neon-cyan));
 }
 
 .reveal.is-visible .track-waveform path {
@@ -703,8 +767,9 @@ button {
 }
 
 .contact-field:focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--neon-cyan);
     outline-offset: 2px;
+    box-shadow: var(--glow-cyan);
 }
 
 .contact-submit {
@@ -771,7 +836,7 @@ button {
 
 .section-divider {
     margin-block: 2rem;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
 }
 
 .section-divider svg {
@@ -808,7 +873,7 @@ button {
     width: 1.25rem;
     height: 1.25rem;
     flex: none;
-    color: var(--brand-blue);
+    color: var(--neon-cyan);
 }
 
 @keyframes card-equaliser-bounce {
@@ -877,7 +942,7 @@ button {
     height: 2px;
     transform: scaleX(0);
     transform-origin: left;
-    background: var(--brand-blue);
+    background: var(--neon-cyan);
     transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -897,6 +962,7 @@ button {
     z-index: 50;
     border-bottom: 1px solid var(--line);
     background: var(--header-bg);
+    backdrop-filter: blur(12px);
 }
 
 .site-header-inner {
@@ -1013,7 +1079,8 @@ button {
 
 .site-nav-link:hover,
 .site-nav-link[aria-current="page"] {
-    color: var(--ink);
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
 }
 
 .site-nav-link:hover {
@@ -1027,7 +1094,8 @@ button {
     bottom: 0;
     left: 0;
     height: 2px;
-    background: var(--brand-blue);
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
 }
 
 .site-nav-playhead {
@@ -1036,7 +1104,7 @@ button {
     left: 0;
     width: 1px;
     height: 2px;
-    background: var(--brand-blue);
+    background: var(--neon-cyan);
     pointer-events: none;
     transform-origin: left center;
     transition: transform var(--dur-base) var(--ease-out);
@@ -1071,12 +1139,18 @@ button {
     border-top: 1px solid var(--line);
     background: var(--header-bg);
     font-family: var(--font-mono);
+    backdrop-filter: blur(12px);
 }
 
 .site-footer a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
+}
+
+.site-footer a:hover {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1103,8 +1177,10 @@ button {
     .navigation-card:focus-visible .navigation-card-arrow,
     .inner-page-button:hover,
     .contact-submit:hover,
-    .contact-submit:not(:disabled):active {
+    .contact-submit:not(:disabled):active,
+    .neon-pulse {
         transform: none;
+        animation: none !important;
     }
 }
 
@@ -1138,11 +1214,92 @@ button {
     width: auto;
     height: auto;
     padding: 0.5rem 1rem;
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--neon-cyan);
+    color: #000;
     border-radius: var(--radius);
     text-decoration: none;
-    font-weight: 600;
-    box-shadow: 0 0 0 2px var(--ring);
+    font-weight: 700;
+    box-shadow: var(--glow-cyan);
     z-index: 10000;
+}
+
+/* ---- Neon utility classes ---- */
+.text-glow-cyan {
+    text-shadow: var(--glow-cyan);
+}
+
+.text-glow-purple {
+    text-shadow: var(--glow-purple);
+}
+
+.box-glow {
+    box-shadow: var(--glow-cyan);
+}
+
+.box-glow-purple {
+    box-shadow: var(--glow-purple);
+}
+
+.panel-glass {
+    backdrop-filter: blur(16px);
+    background: rgba(10, 10, 15, 0.55);
+    border: 1px solid rgba(0, 243, 255, 0.18);
+    box-shadow: var(--glow-cyan);
+}
+
+.grid-bg {
+    background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        var(--scanline),
+        var(--scanline) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.neon-border {
+    position: relative;
+    border: 1px solid transparent;
+    background: linear-gradient(var(--bg-base), var(--bg-base)) padding-box,
+        linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)) border-box;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.25);
+}
+
+.neon-border:hover {
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.5), 0 0 45px rgba(224, 86, 255, 0.35);
+    border-color: var(--neon-cyan);
+}
+
+@keyframes neon-pulse {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(0, 243, 255, 0.7), 0 0 50px rgba(224, 86, 255, 0.4);
+    }
+}
+
+.neon-pulse {
+    animation: neon-pulse 3s ease-in-out infinite;
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.terminal-cursor-anim {
+    animation: cursor-blink 1s steps(1, end) infinite;
 }

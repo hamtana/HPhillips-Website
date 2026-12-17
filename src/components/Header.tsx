@@ -58,7 +58,7 @@ export default function Header() {
   return (
     <header className="site-header">
       <nav className="page-wrap site-header-inner">
-        <h2 className="m-0">
+            <h2 className="m-0">
           <Link to="/" className="site-brand" onClick={() => setIsMobileMenuOpen(false)}>
             <img
               src="/logo/Logo-V3.png"
