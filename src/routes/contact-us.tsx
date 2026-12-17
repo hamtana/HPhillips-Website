@@ -129,7 +129,8 @@ function ContactUsPage() {
         </p>
       </section>
 
-      <section className="mt-8 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+      <section className="mt-8 grid gap-5 lg:grid-cols-[1.45fr_1fr] grid-bg relative">
+        <div className="scanline" />
         <form
           onSubmit={onSubmit}
           aria-busy={status === "submitting"}
@@ -190,14 +191,15 @@ function ContactUsPage() {
               type="submit"
               disabled={!canSubmit || status === "submitting"}
               data-state={status}
-              className="button-primary contact-submit mt-2 w-fit"
+              className="button-primary contact-submit mt-2 w-fit box-glow"
             >
               {status === "submitting" ? "Sending..." : "Send Message"}
             </button>
           </div>
         </form>
 
-        <aside className="panel p-5 sm:p-6">
+        <aside className="panel p-5 sm:p-6 grid-bg relative">
+          <div className="scanline" />
           <h2 className="mb-2 text-lg font-semibold text-[var(--ink)]">
             Contact Notes
           </h2>

@@ -71,17 +71,18 @@ function App() {
 
   return (
     <main id="main-content" className="page-wrap px-4 pb-8 pt-14">
-      <section ref={heroRef} className="panel hero relative overflow-hidden px-6 py-10 sm:px-10 sm:py-14">
+      <section ref={heroRef} className="panel hero relative overflow-hidden px-6 py-10 sm:px-10 sm:py-14 grid-bg">
+        <div className="scanline" />
         <svg className={`hero-wave${waveRunning ? " is-running" : ""}`} viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M-200 100h110l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140" />
+          <path d="M-200 100h110l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140l15-4 12 8 15-16 13 24 16-46 14 67 15-58 16 42 13-25 16 13 13-5h140" stroke="var(--neon-cyan)" strokeOpacity="0.15" />
         </svg>
         <div className="hero-content">
           <p className="kicker mb-3">Software x Sound</p>
-          <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--ink)] sm:text-6xl">
+          <h1 className="display-title mb-5 max-w-3xl text-4xl leading-[1.02] font-bold tracking-tight text-[var(--ink)] sm:text-6xl text-glow-cyan">
             <span className="hero-title-part">Phillips</span>{" "}
             <span className="hero-title-part">Music</span>{" "}
             <span className="hero-title-part">and</span>{" "}
-            <span className="hero-title-part">Tech.</span>
+            <span className="hero-title-part">Tech.</span><span className="terminal-cursor-anim" style={{ color: "var(--neon-cyan)", marginLeft: "0.25rem" }}>█</span>
           </h1>
           <svg className="hero-meter mb-6" viewBox="0 0 168 12" aria-hidden="true">
             <defs>
@@ -113,7 +114,7 @@ function App() {
             outcomes.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/solutions" className="button-primary hero-cta hero-cta-primary">
+            <Link to="/solutions" className="button-primary hero-cta hero-cta-primary neon-pulse">
               View Software Solutions
             </Link>
             <Link to="/projects" className="button-secondary hero-cta">

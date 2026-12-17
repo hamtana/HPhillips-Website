@@ -43,7 +43,7 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectCard({ project }: { project: typeof softwareProjects[0] }) {
   return (
-    <article className="panel project-card h-full overflow-hidden">
+    <article className="panel project-card h-full overflow-hidden neon-border">
       <div className="h-44 overflow-hidden">
         <img
           src={project.image}
@@ -123,7 +123,8 @@ function ProjectCard({ project }: { project: typeof softwareProjects[0] }) {
 function ProjectsPage() {
   return (
     <main id="main-content" className="page-wrap px-4 py-12">
-      <section className="panel p-6 sm:p-8">
+      <section className="panel p-6 sm:p-8 grid-bg relative">
+        <div className="scanline" />
         <p className="kicker mb-2">Recent Software Projects</p>
         <h1 className="display-title mb-4 text-4xl font-bold text-[var(--ink)] sm:text-5xl">
           Featured software and delivery projects.

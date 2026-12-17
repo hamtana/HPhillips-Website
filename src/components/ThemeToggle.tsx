@@ -73,7 +73,7 @@ export default function ThemeToggle() {
       onClick={toggleMode}
       aria-label={label}
       title={label}
-      className="theme-toggle"
+      className="theme-toggle box-glow"
     >
       <span className="theme-toggle-icon" aria-hidden="true">
         <svg className={mode === 'auto' ? 'is-current' : ''} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">

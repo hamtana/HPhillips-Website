@@ -52,7 +52,7 @@ function MusicPage() {
         </p>
       </section>
 
-      <section className="stagger mt-8 grid gap-4 md:grid-cols-3">
+      <section className="stagger mt-8 grid gap-4 md:grid-cols-3 grid-bg">
         {[
           [
             "Live Sound",
