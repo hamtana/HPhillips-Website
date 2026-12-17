@@ -124,8 +124,8 @@
     --neon-magenta: #ff00ff;
     --glow-cyan: 0 0 30px rgba(0, 243, 255, 0.6);
     --glow-purple: 0 0 30px rgba(224, 86, 255, 0.5);
-    --grid-color: rgba(0, 243, 255, 0.15);
-    --scanline: rgba(0, 0, 0, 0.35);
+    --grid-color: rgba(0, 243, 255, 0.08);
+    --scanline: rgba(0, 0, 0, 0.2);
 
     /* ---- Semantic / shadcn-compatible tokens ---- */
     --background: #0e1012;
